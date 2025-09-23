@@ -38,22 +38,22 @@ const UpdateUser = () => {
     });
   };
 
-  // Handle update submit
+  // Handle update submit (PUT or PATCH depending on backend)
   const handleSubmit = async (e) => {
     e.preventDefault();
     try {
       const response = await fetch(`http://localhost:8080/api/employee/${id}`, {
-        method: "PUT",
+        method: "PUT", // or "PATCH" if your backend supports partial update
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(formData),
       });
 
-      if (response.ok) {
-        alert("Employee updated successfully!");
-        navigate("/"); // redirect back to dashboard
-      } else {
-        console.error("Failed to update employee");
+      if (!response.ok) {
+        throw new Error(`HTTP error! status: ${response.status}`);
       }
+
+      alert("Employee updated successfully!");
+      navigate("/"); // redirect back to dashboard
     } catch (error) {
       console.error("Error updating employee:", error.message);
     }
@@ -61,58 +61,59 @@ const UpdateUser = () => {
 
   return (
     <>
-      <div className="center-form"></div>
-      <h1>Edit Employee</h1>
-     <Form onSubmit={handleSubmit}>
-  <Form.Group controlId="formBasicName">
-    <Form.Control
-      type="text"
-      name="name"
-      value={formData.name}
-      placeholder="Enter name"
-      onChange={handleInputChange}
-      autoComplete="name"
-    />
-  </Form.Group>
+      <div className="center-form">
+        <h1>Edit Employee</h1>
+        <Form onSubmit={handleSubmit}>
+          <Form.Group controlId="formBasicName">
+            <Form.Control
+              type="text"
+              name="name"
+              value={formData.name}
+              placeholder="Enter name"
+              onChange={handleInputChange}
+              autoComplete="name"
+            />
+          </Form.Group>
 
-  <Form.Group controlId="formBasicEmail">
-    <Form.Control
-      type="email"
-      name="email"
-      value={formData.email}
-      placeholder="Enter email"
-      onChange={handleInputChange}
-      autoComplete="email"
-    />
-  </Form.Group>
+          <Form.Group controlId="formBasicEmail">
+            <Form.Control
+              type="email"
+              name="email"
+              value={formData.email}
+              placeholder="Enter email"
+              onChange={handleInputChange}
+              autoComplete="email"
+            />
+          </Form.Group>
 
-  <Form.Group controlId="formBasicPhone">
-    <Form.Control
-      type="text"
-      name="phone"
-      value={formData.phone}
-      placeholder="Enter phone no:"
-      onChange={handleInputChange}
-      autoComplete="tel"
-    />
-  </Form.Group>
+          <Form.Group controlId="formBasicPhone">
+            <Form.Control
+              type="text"
+              name="phone"
+              value={formData.phone}
+              placeholder="Enter phone no:"
+              onChange={handleInputChange}npm run dev
+              
+              autoComplete="tel"
+            />
+          </Form.Group>
 
-  <Form.Group controlId="formBasicDepartment">
-    <Form.Control
-      type="text"
-      name="department"
-      value={formData.department}
-      placeholder="Enter department"
-      onChange={handleInputChange}
-      autoComplete="organization"
-    />
-  </Form.Group>
+          <Form.Group controlId="formBasicDepartment">
+            <Form.Control
+              type="text"
+              name="department"
+              value={formData.department}
+              placeholder="Enter department"
+              onChange={handleInputChange}
+              autoComplete="organization"
+            />
+          </Form.Group>
 
-  <Button variant="primary" type="submit" className="w-100 mt-3">
-    Update Employee
-  </Button>
-</Form>
-
+          <Button variant="primary" type="submit" className="w-100 mt-3">
+            Update Employee
+          </Button>
+        </Form>
+      </div>
     </>
   );
 };
